@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP Human Geography — Targeted Practice Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --paper: #f7f3ec;
+    --sepia: #c8a96e;
+    --red: #c0392b;
+    --green: #27ae60;
+    --muted: #8a7560;
+    --card: #ffffff;
+    --border: #ddd5c4;
+    --highlight: #fff8e7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Serif 4', Georgia, serif; background: var(--paper); color: var(--ink); min-height: 100vh; padding: 0 0 80px; }
+  .masthead { background: var(--ink); color: var(--paper); padding: 36px 40px 28px; position: relative; overflow: hidden; }
+  .masthead::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(200,169,110,0.04) 40px, rgba(200,169,110,0.04) 80px); }
+  .masthead-inner { position: relative; max-width: 860px; margin: 0 auto; }
+  .masthead-label { font-family: 'Source Serif 4', serif; font-weight: 300; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--sepia); margin-bottom: 10px; }
+  .masthead h1 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 5vw, 48px); font-weight: 900; line-height: 1.1; color: var(--paper); }
+  .masthead h1 span { color: var(--sepia); }
+  .masthead-meta { margin-top: 16px; display: flex; gap: 24px; flex-wrap: wrap; font-size: 13px; color: rgba(247,243,236,0.6); font-weight: 300; }
+  .masthead-meta strong { color: var(--sepia); font-weight: 600; }
+  .score-bar { background: var(--ink); border-top: 1px solid rgba(200,169,110,0.3); padding: 14px 40px; position: sticky; top: 0; z-index: 100; }
+  .score-bar-inner { max-width: 860px; margin: 0 auto; width: 100%; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .score-display { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--paper); }
+  .score-display span { color: var(--sepia); }
+  .progress-track { flex: 1; min-width: 160px; height: 6px; background: rgba(255,255,255,0.15); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--sepia), #e8c98a); border-radius: 3px; transition: width 0.5s ease; width: 0%; }
+  .btn-results { background: var(--sepia); color: var(--ink); border: none; padding: 8px 18px; font-family: 'Source Serif 4', serif; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: opacity 0.2s; opacity: 0.5; pointer-events: none; }
+  .btn-results.active { opacity: 1; pointer-events: all; }
+  .content { max-width: 860px; margin: 0 auto; padding: 40px 20px 0; }
+  .unit-section { margin-bottom: 48px; }
+  .unit-header { display: flex; align-items: baseline; gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 24px; }
+  .unit-number { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); }
+  .unit-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--ink); }
+  .unit-count { margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 300; white-space: nowrap; }
+  .q-card { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--border); border-radius: 2px; margin-bottom: 20px; overflow: hidden; transition: border-left-color 0.3s; }
+  .q-card.answered-correct { border-left-color: var(--green); }
+  .q-card.answered-wrong { border-left-color: var(--red); }
+  .q-header { padding: 16px 20px 12px; border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: 12px; }
+  .q-number { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: var(--sepia); white-space: nowrap; }
+  .q-topic { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-weight: 300; }
+  .q-body { padding: 20px 20px 4px; }
+  .q-stem { font-size: 15px; line-height: 1.7; color: var(--ink); margin-bottom: 18px; font-weight: 400; }
+  .q-stimulus { background: var(--highlight); border: 1px solid var(--border); border-radius: 2px; padding: 14px 18px; margin-bottom: 18px; font-size: 13.5px; font-style: italic; color: #4a3f2f; line-height: 1.6; }
+  .q-stimulus strong { font-style: normal; font-weight: 600; display: block; margin-bottom: 6px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  .options { padding: 0 20px 16px; }
+  .option { display: flex; align-items: flex-start; gap: 12px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 2px; margin-bottom: 8px; cursor: pointer; transition: all 0.15s; background: white; font-size: 14px; line-height: 1.5; color: var(--ink); text-align: left; width: 100%; font-family: 'Source Serif 4', serif; }
+  .option:hover:not(.disabled) { background: var(--highlight); border-color: var(--sepia); }
+  .option.disabled { cursor: default; pointer-events: none; }
+  .option.selected-correct { background: #edfaf2; border-color: var(--green); color: #1a5c30; }
+  .option.selected-wrong { background: #fdecea; border-color: var(--red); color: #7f1a14; }
+  .option.reveal-correct { background: #edfaf2; border-color: var(--green); color: #1a5c30; }
+  .option-letter { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 13px; min-width: 20px; padding-top: 1px; color: var(--muted); }
+  .option.selected-correct .option-letter, .option.selected-wrong .option-letter, .option.reveal-correct .option-letter { color: inherit; }
+  .explanation { display: none; margin: 0 20px 20px; padding: 14px 18px; background: var(--highlight); border-left: 3px solid var(--sepia); font-size: 13.5px; line-height: 1.65; color: #4a3f2f; border-radius: 0 2px 2px 0; }
+  .explanation.show { display: block; }
+  .explanation strong { display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .results-panel { display: none; background: var(--ink); color: var(--paper); padding: 40px; border-radius: 4px; margin: 0 0 48px; position: relative; overflow: hidden; }
+  .results-panel.show { display: block; }
+  .results-panel::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(200,169,110,0.04) 40px, rgba(200,169,110,0.04) 80px); }
+  .results-inner { position: relative; }
+  .results-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; color: var(--sepia); margin-bottom: 6px; }
+  .results-score-big { font-family: 'Playfair Display', serif; font-size: 64px; font-weight: 900; line-height: 1; color: white; margin: 10px 0; }
+  .results-score-big span { color: var(--sepia); font-size: 36px; }
+  .results-breakdown { margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+  .breakdown-item { background: rgba(255,255,255,0.06); padding: 14px 16px; border-radius: 2px; border: 1px solid rgba(200,169,110,0.2); }
+  .breakdown-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--sepia); margin-bottom: 4px; }
+  .breakdown-val { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: white; }
+  .breakdown-sub { font-size: 12px; color: rgba(247,243,236,0.5); margin-top: 2px; }
+  .btn-retry { margin-top: 24px; background: var(--sepia); color: var(--ink); border: none; padding: 12px 28px; font-family: 'Source Serif 4', serif; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; border-radius: 2px; }
+  @media (max-width: 600px) { .masthead { padding: 28px 20px; } .score-bar { padding: 12px 20px; } .content { padding: 24px 12px 0; } .q-body, .options { padding-left: 14px; padding-right: 14px; } .explanation { margin: 0 14px 16px; } .results-panel { padding: 24px 20px; } }
+</style>
+</head>
+<body>
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-label">Targeted Review · AP Human Geography · v2</div>
+    <h1>Practice Test<br><span>Focus Areas</span></h1>
+    <div class="masthead-meta">
+      <div><strong>35</strong> Questions</div>
+      <div>Units <strong>1 – 7</strong></div>
+      <div><strong>20</strong> from Test 1 + <strong>15</strong> new from Test 2</div>
+    </div>
+  </div>
+</div>
+<div class="score-bar">
+  <div class="score-bar-inner">
+    <div class="score-display">Score: <span id="score-display">0 / 0</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <button class="btn-results" id="btn-results" onclick="showResults()">See Results</button>
+  </div>
+</div>
+<div class="content">
+  <div id="results-panel" class="results-panel">
+    <div class="results-inner">
+      <div class="results-title">Test Complete</div>
+      <div class="results-score-big" id="final-score">— <span>/ 35</span></div>
+      <div id="results-breakdown" class="results-breakdown"></div>
+      <button class="btn-retry" onclick="location.reload()">Retry Test</button>
+    </div>
+  </div>
+
+  <!-- UNIT 2 -->
+
+  <div class="unit-section">
+    <div class="unit-header">
+      <div class="unit-number">Unit 2</div>
+      <div class="unit-title">Population &amp; Migration</div>
+      <div class="unit-count">5 questions</div>
+    </div>
+    <div class="q-card" id="card-1">
+      <div class="q-header"><span class="q-number">Q1</span><span class="q-topic">Migration to Cities</span></div>
+      <div class="q-body"><p class="q-stem">In the contemporary pattern of migration to cities in <em>more developed countries</em>, migrants are most likely to settle in</p></div>
+      <div class="options" id="opts-1">
+        <button class="option" onclick="answer(1,'A','A')"><span class="option-letter">A</span>Suburban areas</button>
+        <button class="option" onclick="answer(1,'B','A')"><span class="option-letter">B</span>The central city</button>
+        <button class="option" onclick="answer(1,'C','A')"><span class="option-letter">C</span>Brownfield sites</button>
+        <button class="option" onclick="answer(1,'D','A')"><span class="option-letter">D</span>Squatter settlements</button>
+        <button class="option" onclick="answer(1,'E','A')"><span class="option-letter">E</span>Areas of gentrification</button>
+      </div>
+      <div class="explanation" id="exp-1"><strong>Why A is correct</strong>In more developed countries, migrants seek affordable housing found in suburban areas — far from the expensive city center. Squatter settlements and central-city slums are typical of migration in <em>less</em> developed countries.</div>
+    </div>
+    <div class="q-card" id="card-2">
+      <div class="q-header"><span class="q-number">Q2</span><span class="q-topic">Malthus &amp; Population</span></div>
+      <div class="q-body"><p class="q-stem">Thomas Malthus predicted that food shortages would limit population growth. Which statement best explains why his prediction did NOT come true in 1800s Europe?</p></div>
+      <div class="options" id="opts-2">
+        <button class="option" onclick="answer(2,'A','A')"><span class="option-letter">A</span>Urbanization resulted in smaller household sizes, and farm mechanization increased food production</button>
+        <button class="option" onclick="answer(2,'B','A')"><span class="option-letter">B</span>Immigration to Europe and abolition of slavery resulted in a more productive agricultural labor force</button>
+        <button class="option" onclick="answer(2,'C','A')"><span class="option-letter">C</span>Rising education levels among women reduced fertility and demand for food</button>
+        <button class="option" onclick="answer(2,'D','A')"><span class="option-letter">D</span>Antinatalist policies limited children per family and reduced food demand</button>
+        <button class="option" onclick="answer(2,'E','A')"><span class="option-letter">E</span>Global trade in manufactured food products increased food supply and offset demand</button>
+      </div>
+      <div class="explanation" id="exp-2"><strong>Why A is correct</strong>Malthus didn't foresee the Industrial Revolution's impact: urbanization led to smaller families, and farm mechanization dramatically boosted food supply. Global food trade didn't significantly affect food supplies until the 1900s.</div>
+    </div>
+    <div class="q-card" id="card-3">
+      <div class="q-header"><span class="q-number">Q3</span><span class="q-topic">Infant Mortality &amp; Fertility</span></div>
+      <div class="q-body"><p class="q-stem">The UN Sustainable Development Goals do not explicitly mention population growth, yet most goals will affect it. Which statement correctly explains a link between the SDGs and population growth?</p></div>
+      <div class="options" id="opts-3">
+        <button class="option" onclick="answer(3,'A','A')"><span class="option-letter">A</span>Reducing infant mortality rates may slow population growth</button>
+        <button class="option" onclick="answer(3,'B','A')"><span class="option-letter">B</span>Reducing poverty and hunger increases population growth as it makes larger families possible</button>
+        <button class="option" onclick="answer(3,'C','A')"><span class="option-letter">C</span>Gender equality and empowering women leads to fewer women in the paid labor force</button>
+        <button class="option" onclick="answer(3,'D','A')"><span class="option-letter">D</span>Combating communicable diseases means more potential mothers survive and have additional children</button>
+        <button class="option" onclick="answer(3,'E','A')"><span class="option-letter">E</span>Economic development strategies make it possible to support larger families</button>
+      </div>
+      <div class="explanation" id="exp-3"><strong>Why A is correct</strong>Lower infant mortality → parents choose to have fewer children since more survive to adulthood. This is associated with <em>lower</em> natural increase rates. Economic development leads families to desire <em>smaller</em> families due to the recognized cost of raising children.</div>
+    </div>
+    <div class="q-card" id="card-4">
+      <div class="q-header"><span class="q-number">Q4</span><span class="q-topic">Japan Population Pyramid</span></div>
+      <div class="q-body">
+        <div class="q-stimulus"><strong>Japan Population Trends (projected)</strong>Total population declining from ~127M (2010) to ~107M (2050). Population under 16 drops from 17.5M to 11.6M. Population 65+ rises from 29.1M to 42.9M.</div>
+        <p class="q-stem">What is the likely impact of these changes on the eventual <em>shape</em> of Japan's population pyramid by 2050?</p>
+      </div>
+      <div class="options" id="opts-4">
+        <button class="option" onclick="answer(4,'A','E')"><span class="option-letter">A</span>Since the impact will be gradual over 40 years, the 2050 pyramid will likely not change</button>
+        <button class="option" onclick="answer(4,'B','E')"><span class="option-letter">B</span>Because of low birth rates over many years, by 2050 Japan will likely attain a column-shaped pyramid</button>
+        <button class="option" onclick="answer(4,'C','E')"><span class="option-letter">C</span>Due to large numbers of pregnancies in reproductive-age cohorts, the pyramid will likely be pentagon-shaped</button>
+        <button class="option" onclick="answer(4,'D','E')"><span class="option-letter">D</span>Because of an increasing death rate due to an older population, the pyramid will be an equilateral triangle</button>
+        <button class="option" onclick="answer(4,'E','E')"><span class="option-letter">E</span>Because of low birth rates over many years, the 2050 pyramid will most likely be an inverted pyramid</button>
+      </div>
+      <div class="explanation" id="exp-4"><strong>Why E is correct</strong>Sustained low birth rates → smaller youth cohorts each year → the base shrinks while the top stays wide. A <em>column</em> shape implies stable population (births ≈ deaths). An <em>inverted pyramid</em> correctly shows population decline with more elderly than young.</div>
+    </div>
+    <div class="q-card" id="card-5">
+      <div class="q-header"><span class="q-number">Q5</span><span class="q-topic">Epidemiologic Transition</span></div>
+      <div class="q-body"><p class="q-stem">Which statement best describes how the epidemiologic transition affects the demographic transition?</p></div>
+      <div class="options" id="opts-5">
+        <button class="option" onclick="answer(5,'A','B')"><span class="option-letter">A</span>The epidemiologic transition occurs in Stage 1, causing fluctuations in birth and death rates</button>
+        <button class="option" onclick="answer(5,'B','B')"><span class="option-letter">B</span>Improvements in nutrition, sanitation, and health care cause death rates to fall in Stage 2</button>
+        <button class="option" onclick="answer(5,'C','B')"><span class="option-letter">C</span>Improvements in nutrition, sanitation, and health care cause birth rates to fall in Stage 3</button>
+        <button class="option" onclick="answer(5,'D','B')"><span class="option-letter">D</span>The epidemiologic transition occurs in Stage 4, causing a slowing of natural increase</button>
+        <button class="option" onclick="answer(5,'E','B')"><span class="option-letter">E</span>The epidemiologic transition occurs in Stage 5 as famines and wars cause total population decline</button>
+      </div>
+      <div class="explanation" id="exp-5"><strong>Why B is correct</strong>The epidemiologic transition (shift from infectious diseases to chronic diseases) drives the <em>death rate decline</em> in Stage 2. Birth rates fall later in Stage 3 due to urbanization and women's changing roles — not from the epidemiologic transition itself.</div>
+    </div>
+  </div>
+
+  <!-- UNIT 3 -->
+
+  <div class="unit-section">
+    <div class="unit-header">
+      <div class="unit-number">Unit 3</div>
+      <div class="unit-title">Cultural Patterns &amp; Processes</div>
+      <div class="unit-count">3 questions</div>
+    </div>
+    <div class="q-card" id="card-6">
+      <div class="q-header"><span class="q-number">Q6</span><span class="q-topic">Cultural Syncretism</span></div>
+      <div class="q-body"><p class="q-stem">As Buddhism diffused through East Asia, it blended with local customs to create distinct practices like Daoism in China and Shinto in Japan. Which term best describes this blending of cultural traditions?</p></div>
+      <div class="options" id="opts-6">
+        <button class="option" onclick="answer(6,'A','E')"><span class="option-letter">A</span>Assimilation</button>
+        <button class="option" onclick="answer(6,'B','E')"><span class="option-letter">B</span>Acculturation</button>
+        <button class="option" onclick="answer(6,'C','E')"><span class="option-letter">C</span>Possibilism</button>
+        <button class="option" onclick="answer(6,'D','E')"><span class="option-letter">D</span>Multiculturalism</button>
+        <button class="option" onclick="answer(6,'E','E')"><span class="option-letter">E</span>Syncretism</button>
+      </div>
+      <div class="explanation" id="exp-6"><strong>Why E is correct</strong><em>Syncretism</em> = the blending/merging of different cultural or religious traditions into something new. <em>Multiculturalism</em> = the acceptance that multiple cultures coexist — it does NOT describe the blending process. <em>Acculturation</em> = one culture adopting traits of another, without the new hybrid creation.</div>
+    </div>
+    <div class="q-card" id="card-7">
+      <div class="q-header"><span class="q-number">Q7</span><span class="q-topic">Universalizing vs. Ethnic Religion</span></div>
+      <div class="q-body"><p class="q-stem">Hinduism and Buddhism both originated in South Asia. Hinduism's population remains concentrated there, while Buddhism has diffused widely across Asia. Which best explains this difference?</p></div>
+      <div class="options" id="opts-7">
+        <button class="option" onclick="answer(7,'A','E')"><span class="option-letter">A</span>Hinduism is polytheistic and concentrated near its hearth; Buddhism is monotheistic and has spread where adopted</button>
+        <button class="option" onclick="answer(7,'B','E')"><span class="option-letter">B</span>Hinduism is monotheistic near its hearth; Buddhism is polytheistic and has spread where adopted</button>
+        <button class="option" onclick="answer(7,'C','E')"><span class="option-letter">C</span>Hinduism is polytheistic near its hearth; Buddhism is an ethnic religion that spread where adopted</button>
+        <button class="option" onclick="answer(7,'D','E')"><span class="option-letter">D</span>Hinduism is a universalizing religion near its hearth; Buddhism is an ethnic religion where adopted</button>
+        <button class="option" onclick="answer(7,'E','E')"><span class="option-letter">E</span>Hinduism is an ethnic religion concentrated near its cultural hearth; Buddhism is a universalizing religion that spread to regions where adopted</button>
+      </div>
+      <div class="explanation" id="exp-7"><strong>Why E is correct</strong><em>Ethnic religions</em> (Hinduism, Judaism) are tied to a specific cultural group and do not actively seek converts → concentrated near hearth. <em>Universalizing religions</em> (Buddhism, Christianity, Islam) actively seek converts regardless of ethnicity → spread widely via diffusion.</div>
+    </div>
+    <div class="q-card" id="card-8">
+      <div class="q-header"><span class="q-number">Q8</span><span class="q-topic">Creolization</span></div>
+      <div class="q-body"><p class="q-stem">Which of the following correctly describes the process of <em>creolization</em>?</p></div>
+      <div class="options" id="opts-8">
+        <button class="option" onclick="answer(8,'A','A')"><span class="option-letter">A</span>The mix of Native American, African, and European influences to create new cultural forms</button>
+        <button class="option" onclick="answer(8,'B','A')"><span class="option-letter">B</span>The representations of Spanish, Portuguese, and French linguistic culture on the landscape of Latin America</button>
+        <button class="option" onclick="answer(8,'C','A')"><span class="option-letter">C</span>The layering of European cultural landscape over the Native American landscape</button>
+        <button class="option" onclick="answer(8,'D','A')"><span class="option-letter">D</span>The exchange of crops and animals between the Old World and the New World</button>
+        <button class="option" onclick="answer(8,'E','A')"><span class="option-letter">E</span>The adoption of Native American toponyms for place-names of European settlements</button>
+      </div>
+      <div class="explanation" id="exp-8"><strong>Why A is correct</strong>Creolization = Native American, African, AND European cultures blending to create entirely new cultural forms (language, food, religion, music). It's syncretism specific to post-colonial contact zones. Option B describes a cultural landscape pattern, not the process of blending.</div>
+    </div>
+  </div>
+
+  <!-- UNIT 4 -->
+
+  <div class="unit-section">
+    <div class="unit-header">
+      <div class="unit-number">Unit 4</div>
+      <div class="unit-title">Political Patterns &amp; Processes</div>
+      <div class="unit-count">3 questions</div>
+    </div>
+    <div class="q-card" id="card-9">
+      <div class="q-header"><span class="q-number">Q9</span><span class="q-topic">Gerrymandering</span></div>
+      <div class="q-body"><p class="q-stem">Which of the following is a likely outcome of <em>gerrymandering</em>?</p></div>
+      <div class="options" id="opts-9">
+        <button class="option" onclick="answer(9,'A','B')"><span class="option-letter">A</span>Splitting areas of majority group voters across a number of legislative districts</button>
+        <button class="option" onclick="answer(9,'B','B')"><span class="option-letter">B</span>Packing areas of minority group voters into a single legislative representative's district</button>
+        <button class="option" onclick="answer(9,'C','B')"><span class="option-letter">C</span>Disrupting electronic polling machines or data networks run by elections officials</button>
+        <button class="option" onclick="answer(9,'D','B')"><span class="option-letter">D</span>Placing legislative districts in a row pattern while drawing a new electoral map</button>
+        <button class="option" onclick="answer(9,'E','B')"><span class="option-letter">E</span>Supporting political party candidates with campaign funds for particular geographic areas</button>
+      </div>
+      <div class="explanation" id="exp-9"><strong>Why B is correct</strong>Gerrymandering uses two strategies: <em>packing</em> (concentrating opposition voters into one district to waste their votes) and <em>cracking</em> (splitting opposition voters across districts). Packing minority voters into one district limits them to electing just one representative while neighboring districts elect the majority party.</div>
+    </div>
+    <div class="q-card" id="card-10">
+      <div class="q-header"><span class="q-number">Q10</span><span class="q-topic">Environmental Determinism</span></div>
+      <div class="q-body"><p class="q-stem">Which of the following describes the perspective of <em>environmental determinism</em>?</p></div>
+      <div class="options" id="opts-10">
+        <button class="option" onclick="answer(10,'A','C')"><span class="option-letter">A</span>A 20th-century idea that human cultures are imprinted on the landscape through land use and architecture</button>
+        <button class="option" onclick="answer(10,'B','C')"><span class="option-letter">B</span>A contemporary ecological view that human activity is affecting the global environment toward a negative outcome</button>
+        <button class="option" onclick="answer(10,'C','C')"><span class="option-letter">C</span>A former scientific viewpoint stating that factors within the physical geography of a region shape the local population's culture and behaviors</button>
+        <button class="option" onclick="answer(10,'D','C')"><span class="option-letter">D</span>A theory that humans hold the ability to modify Earth's physical geography to meet resource needs</button>
+        <button class="option" onclick="answer(10,'E','C')"><span class="option-letter">E</span>A belief system based on an ideology that humans have dominion over Earth and its natural resources</button>
+      </div>
+      <div class="explanation" id="exp-10"><strong>Why C is correct</strong>Environmental determinism = the (now-discredited) idea that the physical environment <em>determines</em> human behavior and culture. Option B describes modern climate change concern. Option D describes <em>possibilism</em>. The phrase "former scientific viewpoint" is a key clue — determinism was abandoned by the mid-20th century.</div>
+    </div>
+    <div class="q-card" id="card-11">
+      <div class="q-header"><span class="q-number">Q11</span><span class="q-topic">Nation-State</span></div>
+      <div class="q-body"><p class="q-stem">Which of the following best describes the political entity of the Republic of Ireland?</p></div>
+      <div class="options" id="opts-11">
+        <button class="option" onclick="answer(11,'A','C')"><span class="option-letter">A</span>Stateless nation</button>
+        <button class="option" onclick="answer(11,'B','C')"><span class="option-letter">B</span>Multinational state</button>
+        <button class="option" onclick="answer(11,'C','C')"><span class="option-letter">C</span>Nation-state</button>
+        <button class="option" onclick="answer(11,'D','C')"><span class="option-letter">D</span>Autonomous region</button>
+        <button class="option" onclick="answer(11,'E','C')"><span class="option-letter">E</span>Dependent territory</button>
+      </div>
+      <div class="explanation" id="exp-11"><strong>Why C is correct</strong>A <em>nation-state</em> = a sovereign state where political boundaries align with the cultural/ethnic boundaries of a nation. Ireland is one of the closest real-world examples — the Irish nation (cultural group) has its own independent sovereign state. An <em>autonomous region</em> = a subnational entity with limited self-government (e.g., Catalonia within Spain).</div>
+    </div>
+  </div>
+
+  <!-- UNIT 5 -->
+
+  <div class="unit-section">
+    <div class="unit-header">
+      <div class="unit-number">Unit 5</div>
+      <div class="unit-title">Agriculture &amp; Rural Land Use</div>
+      <div class="unit-count">2 questions</div>
+    </div>
+    <div class="q-card" id="card-12">
+      <div class="q-header"><span class="q-number">Q12</span><span class="q-topic">Green Revolution Technology</span></div>
+      <div class="q-body"><p class="q-stem">Which of the following agricultural inputs were the most recent technological innovations employed in less developed countries during the Green Revolution?</p></div>
+      <div class="options" id="opts-12">
+        <button class="option" onclick="answer(12,'A','D')"><span class="option-letter">A</span>Metal plows and harvesting equipment</button>
+        <button class="option" onclick="answer(12,'B','D')"><span class="option-letter">B</span>Irrigated farm fields</button>
+        <button class="option" onclick="answer(12,'C','D')"><span class="option-letter">C</span>Seed hybrids and animal breeds</button>
+        <button class="option" onclick="answer(12,'D','D')"><span class="option-letter">D</span>Chemical fertilizers and pesticides</button>
+        <button class="option" onclick="answer(12,'E','D')"><span class="option-letter">E</span>Terracing in highland terrain</button>
+      </div>
+      <div class="explanation" id="exp-12"><strong>Why D is correct</strong>Chemical fertilizers and pesticides were first developed in Europe in the late 1800s, then diffused to less developed countries during the Green Revolution (1960s–70s). Hybrid seeds have been cultivated for centuries. Irrigation, terracing, and metal tools all predate the Green Revolution by millennia.</div>
+    </div>
+    <div class="q-card" id="card-13">
+      <div class="q-header"><span class="q-number">Q13</span><span class="q-topic">Coffee &amp; Tropical Agriculture</span></div>
+      <div class="q-body"><p class="q-stem">A world map shows coffee bean production concentrated in specific global regions (with Hawaii as an exception). Which of the following best describes the pattern of coffee bean production at the global scale?</p></div>
+      <div class="options" id="opts-13">
+        <button class="option" onclick="answer(13,'A','C')"><span class="option-letter">A</span>A core and periphery pattern</button>
+        <button class="option" onclick="answer(13,'B','C')"><span class="option-letter">B</span>A hierarchical diffusion pattern</button>
+        <button class="option" onclick="answer(13,'C','C')"><span class="option-letter">C</span>Within tropical latitudes</button>
+        <button class="option" onclick="answer(13,'D','C')"><span class="option-letter">D</span>Inside arid climate regions</button>
+        <button class="option" onclick="answer(13,'E','C')"><span class="option-letter">E</span>In more developed countries</button>
+      </div>
+      <div class="explanation" id="exp-13"><strong>Why C is correct</strong>Coffee requires tropical climates with consistent rainfall and mild temperatures — conditions found in <em>tropical latitudes</em> (the "Bean Belt" between the Tropics of Cancer and Capricorn). It is NOT grown in arid regions; it needs significant moisture. Core/periphery is not the primary geographic pattern being described.</div>
+    </div>
+  </div>
+
+  <!-- UNIT 6 -->
+
+  <div class="unit-section">
+    <div class="unit-header">
+      <div class="unit-number">Unit 6</div>
+      <div class="unit-title">Cities &amp; Urban Land Use</div>
+      <div class="unit-count">5 questions</div>
+    </div>
+    <div class="q-card" id="card-14">
+      <div class="q-header"><span class="q-number">Q14</span><span class="q-topic">Urban Traffic Congestion</span></div>
+      <div class="q-body"><p class="q-stem">Which of the following best describes the difference in urban transportation issues faced by cities in different parts of the world?</p></div>
+      <div class="options" id="opts-14">
+        <button class="option" onclick="answer(14,'A','D')"><span class="option-letter">A</span>Extreme traffic congestion during rush hour is largely a North American issue due to high automobile ownership</button>
+        <button class="option" onclick="answer(14,'B','D')"><span class="option-letter">B</span>High public transit ridership in Western Europe and Japan reflects lower income compared to the United States</button>
+        <button class="option" onclick="answer(14,'C','D')"><span class="option-letter">C</span>Most less developed countries avoid urban transportation issues, but planners fear development will cause problems</button>
+        <button class="option" onclick="answer(14,'D','D')"><span class="option-letter">D</span>The relatively low population density of North American cities encourages automobile use, sprawl, and traffic congestion</button>
+        <button class="option" onclick="answer(14,'E','D')"><span class="option-letter">E</span>Many cities worldwide are successfully fighting congestion by building more limited-access expressways</button>
+      </div>
+      <div class="explanation" id="exp-14"><strong>Why D is correct</strong>Rush hour gridlock is a <em>global</em> issue, not just North American. What IS distinctive about American cities: low-density sprawl → automobile dependency → congestion. European and Japanese cities are denser with better transit — not because of income, but because of urban form and planning history.</div>
+    </div>
+    <div class="q-card" id="card-15">
+      <div class="q-header"><span class="q-number">Q15</span><span class="q-topic">Post-Industrial City</span></div>
+      <div class="q-body"><p class="q-stem">Which of the following statements explains the characteristics of cities in a <em>post-industrial economy</em>?</p></div>
+      <div class="options" id="opts-15">
+        <button class="option" onclick="answer(15,'A','B')"><span class="option-letter">A</span>The post-industrial city has entirely new structures since industrial buildings cannot be reused</button>
+        <button class="option" onclick="answer(15,'B','B')"><span class="option-letter">B</span>The post-industrial city has a large share of offices housing technology and information services</button>
+        <button class="option" onclick="answer(15,'C','B')"><span class="option-letter">C</span>The post-industrial city has very few companies in the manufacturing sector</button>
+        <button class="option" onclick="answer(15,'D','B')"><span class="option-letter">D</span>The post-industrial city is a high-density, compact city to facilitate information and technology businesses</button>
+        <button class="option" onclick="answer(15,'E','B')"><span class="option-letter">E</span>The post-industrial city has few low-skill jobs because of the demands of technology industries</button>
+      </div>
+      <div class="explanation" id="exp-15"><strong>Why B is correct</strong>Post-industrial cities are defined by growth in the <em>tertiary and quaternary sectors</em> (services, information, finance, tech). Option D is wrong — post-industrial cities are NOT necessarily high-density/compact; they often need open recreational space and communications networks, not compact industrial form.</div>
+    </div>
+    <div class="q-card" id="card-16">
+      <div class="q-header"><span class="q-number">Q16</span><span class="q-topic">Latin American City Model</span></div>
+      <div class="q-body"><p class="q-stem">The Griffin-Ford Model of the Latin American City shows a CBD with elite residential sectors radiating outward, surrounded by zones of in-situ accretion and peripheral squatter settlements. Which best explains the strength of this model as a theoretical model in human geography?</p></div>
+      <div class="options" id="opts-16">
+        <button class="option" onclick="answer(16,'A','A')"><span class="option-letter">A</span>The model presents a general theory most applicable to metropolitan areas that were once colonial-era Spanish cities</button>
+        <button class="option" onclick="answer(16,'B','A')"><span class="option-letter">B</span>The model presents a general theory applicable to metropolitan areas first settled in the era of post-colonial independence</button>
+        <button class="option" onclick="answer(16,'C','A')"><span class="option-letter">C</span>The model presents a general theory most applicable to metropolitan areas that were once colonial-era Portuguese cities</button>
+        <button class="option" onclick="answer(16,'D','A')"><span class="option-letter">D</span>The model presents a general theory most applicable to metropolitan areas with service-based urban economies</button>
+        <button class="option" onclick="answer(16,'E','A')"><span class="option-letter">E</span>The model presents a general theory most applicable to metropolitan areas with technology-based urban economies</button>
+      </div>
+      <div class="explanation" id="exp-16"><strong>Why A is correct</strong>The Griffin-Ford model is rooted in <em>Spanish colonial urban planning laws</em> (Laws of the Indies), which mandated a central plaza, Catholic church, and elite housing at the center. This grid radiating from the plaza is a direct legacy of Spanish colonialism — Portuguese colonial cities followed a different pattern.</div>
+    </div>
+    <div class="q-card" id="card-17">
+      <div class="q-header"><span class="q-number">Q17</span><span class="q-topic">Urbanization &amp; Development</span></div>
+      <div class="q-body"><p class="q-stem">What is a common impact of urbanization <em>regardless</em> of a country's level of economic development?</p></div>
+      <div class="options" id="opts-17">
+        <button class="option" onclick="answer(17,'A','D')"><span class="option-letter">A</span>Urbanization means a loss of agricultural production due to loss of farmland and farmworkers</button>
+        <button class="option" onclick="answer(17,'B','D')"><span class="option-letter">B</span>Urbanization leads to a more egalitarian society as urban-rural lifestyle differences are reduced</button>
+        <button class="option" onclick="answer(17,'C','D')"><span class="option-letter">C</span>Urbanization creates a larger cultural and economic gap between urban and rural areas</button>
+        <button class="option" onclick="answer(17,'D','D')"><span class="option-letter">D</span>Urbanization creates a labor force with a diversity of job skills and compensation levels</button>
+        <button class="option" onclick="answer(17,'E','D')"><span class="option-letter">E</span>Urbanization creates socially and economically diverse cities that have little social conflict</button>
+      </div>
+      <div class="explanation" id="exp-17"><strong>Why D is correct</strong>Urbanization universally creates diverse labor markets — from informal/low-skill workers to high-skill professionals. Option C is wrong: urbanization actually creates opportunities for rural areas as technology and services spread outward, facilitating broader economic growth rather than widening the gap.</div>
+    </div>
+    <div class="q-card" id="card-18">
+      <div class="q-header"><span class="q-number">Q18</span><span class="q-topic">Uneven Development</span></div>
+      <div class="q-body">
+        <div class="q-stimulus"><strong>Median Household Income — Five NYC Boroughs (2018)</strong>Bronx: $36,593 &nbsp;·&nbsp; Brooklyn: $52,702 &nbsp;·&nbsp; Manhattan: $79,781 &nbsp;·&nbsp; Queens: $62,008 &nbsp;·&nbsp; Staten Island: $76,244</div>
+        <p class="q-stem">Which of the following terms best describes the median household income distribution among the five boroughs?</p>
+      </div>
+      <div class="options" id="opts-18">
+        <button class="option" onclick="answer(18,'A','A')"><span class="option-letter">A</span>Uneven development</button>
+        <button class="option" onclick="answer(18,'B','A')"><span class="option-letter">B</span>Gender inequality</button>
+        <button class="option" onclick="answer(18,'C','A')"><span class="option-letter">C</span>Informal economies</button>
+        <button class="option" onclick="answer(18,'D','A')"><span class="option-letter">D</span>Comparative advantage</button>
+        <button class="option" onclick="answer(18,'E','A')"><span class="option-letter">E</span>Economies of scale</button>
+      </div>
+      <div class="explanation" id="exp-18"><strong>Why A is correct</strong>The broad income range ($36K–$79K) across boroughs of the same city is a textbook example of <em>uneven development</em> — unequal economic development within a geographic area. <em>Economies of scale</em> refers to cost advantages from larger production size — an industrial/business concept, not income distribution.</div>
+    </div>
+  </div>
+
+  <!-- UNIT 7 -->
+
+  <div class="unit-section">
+    <div class="unit-header">
+      <div class="unit-number">Unit 7</div>
+      <div class="unit-title">Industrial &amp; Economic Development</div>
+      <div class="unit-count">2 questions</div>
+    </div>
+    <div class="q-card" id="card-19">
+      <div class="q-header"><span class="q-number">Q19</span><span class="q-topic">Employment Sectors &amp; Development</span></div>
+      <div class="q-body"><p class="q-stem">As a less developed country's economy shifts from the periphery to the semi-periphery level of development, which statement best describes the highest level of job-opportunity change?</p></div>
+      <div class="options" id="opts-19">
+        <button class="option" onclick="answer(19,'A','D')"><span class="option-letter">A</span>Primary sector employment increases as domestic demand for food and energy increases</button>
+        <button class="option" onclick="answer(19,'B','D')"><span class="option-letter">B</span>Primary sector employment increases as the economy becomes increasingly export oriented</button>
+        <button class="option" onclick="answer(19,'C','D')"><span class="option-letter">C</span>Tertiary sector employment grows more quickly than any other sector because of foreign direct investment</button>
+        <button class="option" onclick="answer(19,'D','D')"><span class="option-letter">D</span>Secondary sector employment increases as the demand for manufactured products increases</button>
+        <button class="option" onclick="answer(19,'E','D')"><span class="option-letter">E</span>Secondary and tertiary sector employment declines as factories and offices are increasingly automated</button>
+      </div>
+      <div class="explanation" id="exp-19"><strong>Why D is correct</strong>Periphery → semi-periphery = industrialization. The key transition is growth in the <em>secondary sector</em> (manufacturing), as resource processing and manufacturing become the main economic drivers. Tertiary growth (Option C) comes later, at the core/more-developed stage.</div>
+    </div>
+    <div class="q-card" id="card-20">
+      <div class="q-header"><span class="q-number">Q20</span><span class="q-topic">Michigan Deindustrialization</span></div>
+      <div class="q-body">
+        <div class="q-stimulus"><strong>Population &amp; Median Household Income — Michigan (2000 vs. 2010)</strong>City of Detroit: $29,562 → $25,787 (income down) &nbsp;|&nbsp; Detroit Metro: $60,550 → $58,411 (income down) &nbsp;|&nbsp; State of Michigan: $44,533 → $45,413 (income up slightly)</div>
+        <p class="q-stem">Which of the following best explains how deindustrialization and the rise of service economies have affected population and income across different scales in Detroit and Michigan?</p>
+      </div>
+      <div class="options" id="opts-20">
+        <button class="option" onclick="answer(20,'A','B')"><span class="option-letter">A</span>Loss of manufacturing jobs has affected communities equally across the state</button>
+        <button class="option" onclick="answer(20,'B','B')"><span class="option-letter">B</span>Loss of manufacturing jobs has affected the Detroit area, but there has been small service-industry income growth in other parts of the state</button>
+        <button class="option" onclick="answer(20,'C','B')"><span class="option-letter">C</span>Loss of manufacturing has affected many communities statewide, but there's been service employment improvement in Detroit</button>
+        <button class="option" onclick="answer(20,'D','B')"><span class="option-letter">D</span>Loss of manufacturing has affected the Detroit metro area, but the city of Detroit experienced service-industry income growth</button>
+        <button class="option" onclick="answer(20,'E','B')"><span class="option-letter">E</span>Loss of manufacturing affected the city of Detroit, but the Detroit metro area experienced service-industry income growth</button>
+      </div>
+      <div class="explanation" id="exp-20"><strong>Why B is correct</strong>Read the data carefully: Detroit city AND metro BOTH lost income. The State of Michigan as a whole gained slightly. This means manufacturing decline hurt Detroit specifically, while service economy growth elsewhere in the state offset losses at the statewide scale. Option A is wrong — impacts were clearly NOT equal across the state.</div>
+    </div>
+  </div>
+
+</div><!-- end content -->
+
+<script>
+  const answers = {};
+  let correct = 0;
+  let total = 0;
+  const totalQ = 35;
+
+  function answer(qNum, chosen, correctAnswer) {
+    if (answers[qNum]) return;
+    answers[qNum] = { chosen, correct: correctAnswer };
+    total++;
+    const opts = document.querySelectorAll('#opts-' + qNum + ' .option');
+    opts.forEach(btn => btn.classList.add('disabled'));
+    const letters = ['A','B','C','D','E'];
+    opts.forEach((btn, i) => {
+      const letter = letters[i];
+      if (letter === correctAnswer) btn.classList.add('reveal-correct');
+      if (letter === chosen && chosen !== correctAnswer) btn.classList.add('selected-wrong');
+      if (letter === chosen && chosen === correctAnswer) btn.classList.add('selected-correct');
+    });
+    const card = document.getElementById('card-' + qNum);
+    const exp = document.getElementById('exp-' + qNum);
+    exp.classList.add('show');
+    if (chosen === correctAnswer) { correct++; card.classList.add('answered-correct'); }
+    else { card.classList.add('answered-wrong'); }
+    updateScore();
+  }
+
+  function updateScore() {
+    document.getElementById('score-display').textContent = correct + ' / ' + total;
+    document.getElementById('progress-fill').style.width = (total / totalQ * 100) + '%';
+    if (total === totalQ) document.getElementById('btn-results').classList.add('active');
+  }
+
+  function showResults() {
+    const panel = document.getElementById('results-panel');
+    panel.classList.add('show');
+    document.getElementById('final-score').innerHTML = correct + ' <span>/ ' + totalQ + '</span>';
+    const pct = Math.round(correct / totalQ * 100);
+    let grade = pct >= 90 ? 'Excellent — likely a 5' : pct >= 75 ? 'Strong — likely a 4' : pct >= 60 ? 'Passing — likely a 3' : 'Keep reviewing!';
+    const unitRanges = {
+      'Unit 2: Population': [1,2,3,4,5],
+      'Unit 3: Cultural': [6,7,8],
+      'Unit 4: Political': [9,10,11],
+      'Unit 5: Agriculture': [12,13],
+      'Unit 6: Cities': [14,15,16,17,18],
+      'Unit 7: Economic': [19,20]
+    };
+    let html = '';
+    for (const [unit, qs] of Object.entries(unitRanges)) {
+      const uc = qs.filter(q => answers[q] && answers[q].chosen === answers[q].correct).length;
+      html += '<div class="breakdown-item"><div class="breakdown-label">' + unit + '</div><div class="breakdown-val">' + uc + '/' + qs.length + '</div><div class="breakdown-sub">' + Math.round(uc/qs.length*100) + '% correct</div></div>';
+    }
+    html += '<div class="breakdown-item"><div class="breakdown-label">Overall Score</div><div class="breakdown-val">' + pct + '%</div><div class="breakdown-sub">' + grade + '</div></div>';
+    document.getElementById('results-breakdown').innerHTML = html;
+    panel.scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
